@@ -10,3 +10,6 @@ Responsive Bengali ecommerce storefront by MD. Emran Khondakar. Browser cart, wi
 - Admin can create/edit/archive products, see orders, update status and export orders. Cancelling restores reserved inventory. No online charges are made.
 
 Live site: https://matir-haat-emran.uttara-unive-8164.chatgpt.site
+
+## Bengali / English
+Visitors can switch between বাংলা and EN in the header. Their saved language applies to the storefront and admin UI. Existing sample products have built-in English translations; the admin product form accepts names and units in both languages. Apply the appended translation migration before deploying the new Worker. Existing inventory and orders are retained.

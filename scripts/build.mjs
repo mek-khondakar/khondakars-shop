@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+const root=new URL('../',import.meta.url);
+const read=p=>fs.readFileSync(new URL(p,root),'utf8');
+const images=JSON.parse(read('storefront/assets.json'));
+const files={};
+for(const [p,name,type] of [['/','index.html','text/html; charset=utf-8'],['/admin','admin.html','text/html; charset=utf-8'],['/style.css','style.css','text/css; charset=utf-8'],['/app.js','app.js','text/javascript; charset=utf-8'],['/admin.js','admin.js','text/javascript; charset=utf-8']])files[p]={type,body:read('storefront/'+name)};
+for(const [p,k] of [['/hero.png','hero'],['/products.png','products']])files[p]={type:'image/webp',binary:images[k]};
+fs.mkdirSync(new URL('dist/server/',root),{recursive:true});fs.mkdirSync(new URL('dist/.openai/',root),{recursive:true});
+fs.writeFileSync(new URL('dist/server/index.js',root),'const ASSETS = '+JSON.stringify(files)+';\n'+read('worker/index.js'));
+fs.copyFileSync(new URL('.openai/hosting.json',root),new URL('dist/.openai/hosting.json',root));
+fs.cpSync(new URL('drizzle/',root),new URL('dist/drizzle/',root),{recursive:true});
+console.log('Built Cloudflare Worker and migrations');

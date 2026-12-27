@@ -13,3 +13,10 @@ Live site: https://matir-haat-emran.uttara-unive-8164.chatgpt.site
 
 ## Bengali / English
 Visitors can switch between বাংলা and EN in the header. Their saved language applies to the storefront and admin UI. Existing sample products have built-in English translations; the admin product form accepts names and units in both languages. Apply the appended translation migration before deploying the new Worker. Existing inventory and orders are retained.
+
+## Store customization and customer experience
+- Owner-only **Website settings**: bilingual store name and homepage copy, five accessible color themes, logo/banner uploads, optional public business contacts, delivery fees, free-delivery threshold, and pause/resume ordering.
+- Product editor: bilingual details, stock, price, archival, and custom JPG/PNG/WebP upload (max 5 MB). R2 binding `BUCKET` stores uploaded images; the public media route accepts only generated image keys, never arbitrary paths.
+- Customers can view product details, filter stocked products, use a mobile navigation bar, and track orders using the order ID and original phone number. Tracking exposes only order ID, status, date and total.
+- The admin product and order tables have search and filters. Store settings, products, and orders remain in D1. No customer records or credentials are included in the repository.
+- `npm test` builds the Worker and exercises isolated SQLite/R2 mocks for orders, images, settings, inventory and authorization. For external deployments, configure R2 binding `BUCKET` and the trusted authentication gateway in addition to D1. Apply subsequent numbered migrations in sequence. Actual payments still require an authorized merchant integration.

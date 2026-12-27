@@ -1,0 +1,1 @@
+{"name":"khondakars-shop","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node --check worker/index.js && node --check storefront/app.js && node --check storefront/admin.js"}}
